@@ -139,7 +139,7 @@ export default function AIAssistant({ isOpen, setIsOpen, autoSpeakTrigger }) {
       {/* Initial Greeting Bubble Popup on Load (Bottom-Right) */}
       {showGreetingBubble && !isOpen && (
         <div className="fixed bottom-24 right-5 z-40 max-w-xs animate-in fade-in slide-in-from-bottom-3 duration-500">
-          <div className="relative bg-[#14142E] border border-white/15 p-3.5 rounded-2xl shadow-2xl text-xs text-white">
+          <div className="relative bg-[#14101d] border border-primary/30 p-3.5 rounded-2xl shadow-glow-brand text-xs text-white">
             <button
               onClick={() => setShowGreetingBubble(false)}
               className="absolute top-2 right-2 text-text-muted hover:text-white"
@@ -177,14 +177,14 @@ export default function AIAssistant({ isOpen, setIsOpen, autoSpeakTrigger }) {
           className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-brand p-[2px] shadow-glow-brand hover:scale-110 transition-transform group"
           aria-label="Open AI Portfolio Assistant"
         >
-          <div className="w-full h-full rounded-full overflow-hidden relative bg-[#14142E]">
+          <div className="w-full h-full rounded-full overflow-hidden relative bg-[#14101d]">
             <img
               src={personalInfo.avatar}
               alt="Mehwish Alam AI Copilot"
               className="w-full h-full object-cover object-center"
             />
             {/* Online Green Indicator */}
-            <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#14142E]" />
+            <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#14101d]" />
           </div>
           {/* Sparkle badge */}
           <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary flex items-center justify-center text-white shadow-md">
@@ -195,10 +195,10 @@ export default function AIAssistant({ isOpen, setIsOpen, autoSpeakTrigger }) {
 
       {/* Main Chat Drawer / Window */}
       {isOpen && (
-        <div className="fixed bottom-5 right-5 z-50 w-[92vw] sm:w-[420px] h-[580px] max-h-[85vh] bg-[#14142E] border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed bottom-5 right-5 z-50 w-[92vw] sm:w-[420px] h-[580px] max-h-[85vh] bg-[#14101d] border border-primary/30 rounded-2xl shadow-glow-brand flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
           
           {/* Header */}
-          <div className="p-3.5 bg-surface/90 backdrop-blur-md border-b border-white/10 flex items-center justify-between">
+          <div className="p-3.5 bg-surface/90 backdrop-blur-md border-b border-primary/20 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="relative w-9 h-9 rounded-full overflow-hidden border border-primary/50">
                 <img
@@ -206,7 +206,7 @@ export default function AIAssistant({ isOpen, setIsOpen, autoSpeakTrigger }) {
                   alt="Avatar"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#14142E]" />
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#14101d]" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
@@ -260,7 +260,7 @@ export default function AIAssistant({ isOpen, setIsOpen, autoSpeakTrigger }) {
           </div>
 
           {/* Messages Body */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[#0B0B1E]/80">
+          <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[#09070e]/90">
             {messages.map((msg) => (
               <div
                 key={msg.id}

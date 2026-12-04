@@ -1,140 +1,208 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Code, Github, ExternalLink, Gamepad2, Info, ArrowUpRight, Sparkles } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Github, Gamepad2, ArrowUpRight, Info, Sparkles } from 'lucide-react';
 import { projects } from '../data/portfolioData';
+import GhostHeading from './GhostHeading';
+import GlitterField from './GlitterField';
 import ProjectModal from './ProjectModal';
 import TicTacToeModal from './TicTacToeModal';
+
+function ProjectRow({ project, index, onSelectProject, onOpenDemo }) {
+  const rowRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: rowRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // Parallax vertical float for the tilted preview card
+  const cardY = useTransform(scrollYProgress, [0, 1], [35, -35]);
+
+  const tagAccent =
+    project.shortTag === 'ML'
+      ? 'bg-primary/20 text-primary-light border-primary/45'
+      : project.shortTag === 'AI'
+      ? 'bg-secondary/20 text-secondary-light border-secondary/45'
+      : 'bg-highlight/20 text-highlight-light border-highlight/45';
+
+  const shadowAccent =
+    project.shortTag === 'ML'
+      ? 'hover:shadow-[0_24px_60px_rgba(245,158,11,0.3)]'
+      : project.shortTag === 'AI'
+      ? 'hover:shadow-[0_24px_60px_rgba(236,72,153,0.3)]'
+      : 'hover:shadow-[0_24px_60px_rgba(196,181,253,0.3)]';
+
+  const defaultTilt = index % 2 === 0 ? 'lg:rotate-2' : 'lg:-rotate-2';
+
+  return (
+    <motion.article
+      ref={rowRef}
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-10 md:py-14 border-t border-white/10 first:border-t-0"
+    >
+      {/* Left Content Column (7 cols) */}
+      <div className="lg:col-span-7 space-y-5">
+        {/* Numbered Entry & Category Tag */}
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-sm font-bold text-text-muted tracking-widest">
+            {project.number || `0${index + 1}`}
+          </span>
+          <span className="h-[1px] w-8 bg-white/20" />
+          <span
+            className={`text-[11px] font-mono font-bold uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full border ${tagAccent}`}
+          >
+            {project.shortTag || 'PROJECT'}
+          </span>
+          <span className="text-[11px] font-mono text-text-subtle">
+            {project.status}
+          </span>
+        </div>
+
+        {/* Big Uppercase Title */}
+        <h3 className="font-display uppercase text-3xl sm:text-5xl md:text-[3.5rem] leading-[0.95] tracking-tight text-white">
+          {project.title}
+        </h3>
+
+        {/* Short Description */}
+        <p className="text-sm sm:text-base text-text-muted leading-relaxed max-w-xl">
+          {project.description}
+        </p>
+
+        {/* Tech Pills */}
+        <div className="flex flex-wrap gap-2 pt-1">
+          {project.techStack.map((tech, tIdx) => (
+            <span
+              key={tIdx}
+              className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-text-muted border border-white/10"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* Interactive Links Row */}
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <button
+            onClick={() => onSelectProject(project)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#09070e] hover:bg-gradient-brand hover:text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md"
+          >
+            <Info className="w-3.5 h-3.5" />
+            <span>Click for Details</span>
+          </button>
+
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-primary/60 text-white font-mono text-xs font-bold uppercase tracking-wider transition-all group"
+          >
+            <Github className="w-3.5 h-3.5 text-primary-light" />
+            <span>GitHub</span>
+            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
+
+          {project.hasDemo && (
+            <button
+              onClick={onOpenDemo}
+              className="btn-gradient inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider"
+            >
+              <Gamepad2 className="w-4 h-4" />
+              <span>Play AI Demo</span>
+              <Sparkles className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Right Tilted Floating Preview Card (5 cols) */}
+      <motion.div style={{ y: cardY }} className="lg:col-span-5">
+        <div
+          onClick={() => onSelectProject(project)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelectProject(project);
+            }
+          }}
+          className={`group relative cursor-pointer rounded-2xl overflow-hidden bg-[#14101d] border border-primary/25 shadow-2xl transition-all duration-500 ${defaultTilt} hover:rotate-0 hover:scale-[1.02] ${shadowAccent}`}
+          aria-label={`Open details for ${project.title}`}
+        >
+          <div className="relative h-60 sm:h-72 w-full overflow-hidden">
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#09070e] via-black/25 to-transparent opacity-85" />
+
+            {/* Floating Tag */}
+            <div className="absolute top-4 left-4 flex items-center gap-2">
+              <span className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+                {project.number || `0${index + 1}`} &bull; {project.shortTag}
+              </span>
+            </div>
+
+            {/* Bottom Caption */}
+            <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-primary-light">
+                  {project.subtitle}
+                </p>
+                <p className="text-sm font-semibold text-white mt-0.5 line-clamp-1">
+                  {project.tagline}
+                </p>
+              </div>
+              <span className="w-9 h-9 rounded-full bg-white text-[#09070e] flex items-center justify-center shrink-0 group-hover:bg-gradient-brand group-hover:text-white transition-colors">
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </motion.article>
+  );
+}
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [isGameModalOpen, setIsGameModalOpen] = useState(false);
 
   return (
-    <section id="projects" className="py-20 relative bg-[#09091A]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-highlight/10 border border-highlight/20 text-xs font-semibold text-highlight uppercase tracking-wider mb-3">
-            <Code className="w-3.5 h-3.5" />
-            <span>Featured Engineering</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white">
-            Technical <span className="text-gradient">Projects</span>
-          </h2>
-          <p className="text-text-muted mt-3 text-base">
-            From multimodal medical deep learning to real-time hybrid game AI.
-          </p>
-        </div>
+    <section id="projects" className="py-24 md:py-32 relative glitter-dark text-white overflow-hidden">
+      <GlitterField theme="dark" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+        <GhostHeading
+          title="PROJECTS"
+          theme="dark"
+          eyebrow="01 &bull; Featured Engineering"
+          subtitle="From multimodal medical deep learning on 3D MRI DICOM volumes to real-time Minimax & Random Forest game AI."
+        />
 
-        {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="divide-y divide-white/10">
           {projects.map((project, idx) => (
-            <motion.div
+            <ProjectRow
               key={project.id}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="glass-panel rounded-card overflow-hidden flex flex-col group hover:border-primary/50 transition-all duration-300 hover:shadow-glow-primary"
-            >
-              {/* Image Container */}
-              <div className="relative h-48 w-full overflow-hidden bg-black">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#14142E] via-transparent to-transparent opacity-80" />
-                
-                {/* Badge */}
-                <div className="absolute top-3 left-3">
-                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#0B0B1E]/80 backdrop-blur-md border border-white/10 text-white flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-secondary"></span>
-                    <span>{project.status}</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="text-xs font-semibold text-highlight font-mono">
-                    {project.subtitle}
-                  </div>
-                  <h3 className="text-lg font-heading font-bold text-white group-hover:text-primary-light transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-text-muted line-clamp-3 leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
-
-                {/* Tech Pills */}
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {project.techStack.slice(0, 4).map((tech, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-text-muted border border-white/5 font-medium"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.techStack.length > 4 && (
-                    <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-white/5 text-text-muted">
-                      +{project.techStack.length - 4}
-                    </span>
-                  )}
-                </div>
-
-                {/* Footer Buttons */}
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => setSelectedProject(project)}
-                      className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-hover text-xs font-semibold text-white border border-white/10 flex items-center gap-1.5 transition-colors"
-                      title="Architecture details"
-                    >
-                      <Info className="w-3.5 h-3.5 text-highlight" />
-                      <span>Details</span>
-                    </button>
-
-                    {project.hasDemo && (
-                      <button
-                        onClick={() => setIsGameModalOpen(true)}
-                        className="px-3 py-1.5 rounded-lg bg-secondary/15 hover:bg-secondary/25 text-xs font-semibold text-secondary border border-secondary/30 flex items-center gap-1.5 transition-colors"
-                        title="Play AI Demo"
-                      >
-                        <Gamepad2 className="w-3.5 h-3.5" />
-                        <span>Play Demo</span>
-                      </button>
-                    )}
-                  </div>
-
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-surface hover:bg-surface-hover text-text-muted hover:text-white border border-white/10 transition-colors"
-                    title="View GitHub Repository"
-                  >
-                    <Github className="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
+              project={project}
+              index={idx}
+              onSelectProject={setSelectedProject}
+              onOpenDemo={() => setIsGameModalOpen(true)}
+            />
           ))}
         </div>
-
       </div>
 
-      {/* Modals */}
+      {/* Project Details Modal */}
       <ProjectModal
         project={selectedProject}
-        isOpen={!!selectedProject}
+        isOpen={Boolean(selectedProject)}
         onClose={() => setSelectedProject(null)}
       />
 
+      {/* Interactive Playable Tic-Tac-Toe AI Modal */}
       <TicTacToeModal
         isOpen={isGameModalOpen}
         onClose={() => setIsGameModalOpen(false)}
@@ -142,4 +210,3 @@ export default function Projects() {
     </section>
   );
 }
-

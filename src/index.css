@@ -4,83 +4,237 @@
 
 :root {
   color-scheme: dark;
+  --bg-dark: #09070e;
+  --bg-light: #fffaf5;
+  --accent-gold: #F59E0B;
+  --accent-champagne: #FDE68A;
+  --accent-rose: #EC4899;
+  --accent-diamond: #C4B5FD;
 }
 
-html {
-  scroll-behavior: smooth;
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
-  background-color: #0B0B1E;
-  color: #F8FAFC;
+  background-color: #09070e;
+  color: #FFFDF9;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom modern scrollbar */
+/* Custom metallic scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0B1E;
+  background: #09070e;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E1E3F;
+  background: linear-gradient(180deg, #F59E0B, #EC4899);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #7C3AED;
+  background: #FDE68A;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(124, 58, 237, 0.4);
+  background: rgba(236, 72, 153, 0.42);
   color: #FFFFFF;
 }
 
-/* Glass panel utility */
+/* Subtle dark glitter stardust pattern */
+.glitter-dark {
+  background-color: #09070e;
+  background-image:
+    radial-gradient(rgba(253, 230, 138, 0.22) 1px, transparent 1px),
+    radial-gradient(rgba(249, 168, 212, 0.18) 1px, transparent 1px),
+    radial-gradient(rgba(224, 231, 255, 0.16) 1px, transparent 1px);
+  background-size: 90px 90px, 130px 130px, 170px 170px;
+  background-position: 0 0, 40px 60px, 85px 25px;
+}
+
+/* Subtle light pearl shimmer pattern */
+.glitter-light {
+  background-color: #fffaf5;
+  background-image:
+    radial-gradient(rgba(217, 119, 6, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(219, 39, 119, 0.12) 1px, transparent 1px);
+  background-size: 96px 96px, 144px 144px;
+  background-position: 0 0, 48px 48px;
+}
+
+/* Dark shiny metallic glass card utility */
 .glass-panel {
-  background: rgba(20, 20, 46, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  background: linear-gradient(145deg, rgba(28, 22, 42, 0.88) 0%, rgba(16, 12, 24, 0.94) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(253, 230, 138, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 34px rgba(0, 0, 0, 0.45);
 }
 
 .glass-panel:hover {
-  border-color: rgba(124, 58, 237, 0.35);
+  border-color: rgba(253, 230, 138, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 42px rgba(236, 72, 153, 0.18),
+    0 0 28px rgba(245, 158, 11, 0.16);
 }
 
-/* Text Gradients */
+/* Light pearl-champagne card utility */
+.light-panel {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff 0%, #fbf1ea 100%);
+  border: 1px solid rgba(180, 83, 9, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 32px rgba(131, 24, 67, 0.06);
+}
+
+.light-panel:hover {
+  border-color: rgba(219, 39, 119, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 18px 40px rgba(219, 39, 119, 0.12),
+    0 0 24px rgba(245, 158, 11, 0.12);
+}
+
+/* Animated Metallic Shimmer Text (for Dark Backgrounds) */
+@keyframes shimmerSweep {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .text-gradient {
-  background: linear-gradient(135deg, #7C3AED 0%, #FF5A5F 100%);
+  background: linear-gradient(
+    115deg,
+    #FFFBEB 0%,
+    #FDE68A 20%,
+    #F59E0B 40%,
+    #F472B6 62%,
+    #E0E7FF 80%,
+    #FDE68A 100%
+  );
+  background-size: 240% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: shimmerSweep 6s ease-in-out infinite;
 }
 
-.text-gradient-cyan {
-  background: linear-gradient(135deg, #22D3EE 0%, #7C3AED 100%);
+/* High-contrast Jewel Shimmer Text (for Light Backgrounds) */
+.text-gradient-jewel {
+  background: linear-gradient(
+    115deg,
+    #B45309 0%,
+    #D97706 25%,
+    #DB2777 55%,
+    #7C3AED 80%,
+    #B45309 100%
+  );
+  background-size: 220% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: shimmerSweep 6s ease-in-out infinite;
 }
 
-/* Brand Button Glow */
+/* Shiny Glossy Button with Light Specular Sweep */
 .btn-gradient {
-  background: linear-gradient(135deg, #7C3AED 0%, #FF5A5F 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #D97706 0%, #EC4899 52%, #8B5CF6 100%);
   color: #FFFFFF;
-  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 8px 26px rgba(236, 72, 153, 0.36),
+    0 4px 16px rgba(245, 158, 11, 0.28);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.btn-gradient::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: rotate(25deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-gradient:hover::after {
+  left: 130%;
+}
+
 .btn-gradient:hover {
-  box-shadow: 0 6px 25px rgba(255, 90, 95, 0.45);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.75),
+    0 12px 34px rgba(236, 72, 153, 0.48),
+    0 6px 24px rgba(251, 191, 36, 0.38);
   transform: translateY(-2px);
 }
 
-/* Ambient glow orb animation */
+/* Glossy Chrome / Champagne / Rose-Quartz / Diamond Orbs */
+.glossy-orb-gold {
+  background: radial-gradient(circle at 28% 25%, #FFFFFF 0%, #FEF3C7 18%, #F59E0B 50%, #B45309 80%, #271303 100%);
+  box-shadow:
+    inset -12px -14px 28px rgba(0, 0, 0, 0.45),
+    inset 10px 10px 24px rgba(255, 255, 255, 0.75),
+    0 20px 52px rgba(245, 158, 11, 0.48);
+}
+
+.glossy-orb-rose {
+  background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FCE7F3 20%, #EC4899 50%, #9D174D 80%, #2B0718 100%);
+  box-shadow:
+    inset -12px -14px 28px rgba(0, 0, 0, 0.45),
+    inset 10px 10px 24px rgba(255, 255, 255, 0.7),
+    0 20px 52px rgba(236, 72, 153, 0.48);
+}
+
+.glossy-orb-diamond {
+  background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #E0E7FF 24%, #C4B5FD 55%, #7C3AED 82%, #1E1038 100%);
+  box-shadow:
+    inset -10px -12px 24px rgba(0, 0, 0, 0.42),
+    inset 10px 10px 22px rgba(255, 255, 255, 0.8),
+    0 18px 46px rgba(196, 181, 253, 0.48);
+}
+
+/* Echo outline text utility */
+.text-stroke-dark {
+  -webkit-text-stroke: 1.5px rgba(253, 230, 138, 0.22);
+  color: transparent;
+}
+
+.text-stroke-light {
+  -webkit-text-stroke: 1.5px rgba(180, 83, 9, 0.18);
+  color: transparent;
+}
+
+/* Twinkling glitter animation */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+}
+
+.animate-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
 @keyframes pulseGlow {
-  0%, 100% { opacity: 0.35; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(1.08); }
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.06); }
 }
 
 .animate-pulse-glow {
@@ -96,4 +250,3 @@ body {
     scroll-behavior: auto !important;
   }
 }
-

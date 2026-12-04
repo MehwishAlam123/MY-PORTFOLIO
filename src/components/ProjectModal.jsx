@@ -20,7 +20,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-[#14142E] border border-white/15 rounded-card overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div className="relative w-full max-w-2xl bg-[#14101d] border border-primary/30 rounded-card overflow-hidden shadow-glow-brand max-h-[90vh] flex flex-col">
         {/* Modal Banner */}
         <div className="relative h-48 sm:h-60 w-full overflow-hidden bg-black shrink-0">
           <img
@@ -28,7 +28,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             alt={project.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#14142E] via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#14101d] via-transparent to-transparent" />
           
           <button
             onClick={onClose}

@@ -98,6 +98,8 @@ export const hackathons = [
 export const projects = [
   {
     id: "knee-mri",
+    number: "01",
+    shortTag: "ML",
     title: "Knee MRI Abnormality Detection",
     subtitle: "Multimodal Deep Learning • Medical Imaging",
     tagline: "Detecting 12 knee pathologies by fusing 3D DICOM scans with clinical text",
@@ -118,6 +120,8 @@ export const projects = [
   },
   {
     id: "tictactoe-ai",
+    number: "02",
+    shortTag: "AI",
     title: "Tic-Tac-Toe Prediction Model",
     subtitle: "Game Intelligence • Hybrid AI",
     tagline: "Minimax game trees combined with a Scikit-Learn Random Forest classifier",
@@ -139,6 +143,8 @@ export const projects = [
   },
   {
     id: "coffee-shop",
+    number: "03",
+    shortTag: "WEB",
     title: "Artisan Coffee Shop Website",
     subtitle: "Frontend Engineering • UX Design",
     tagline: "Responsive 4-page commercial platform with smooth modern interaction",
