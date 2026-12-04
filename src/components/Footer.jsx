@@ -31,8 +31,9 @@ export default function Footer() {
           {/* Nav links */}
           <div className="flex items-center gap-6 flex-wrap justify-center">
             <a href="#about" className="hover:text-white transition-colors">About</a>
-            <a href="#experience" className="hover:text-white transition-colors">Experience</a>
             <a href="#projects" className="hover:text-white transition-colors">Projects</a>
+            <a href="#experience" className="hover:text-white transition-colors">Experience</a>
+            <a href="#hackathons" className="hover:text-white transition-colors">Hackathons</a>
             <a href="#skills" className="hover:text-white transition-colors">Skills</a>
             <a href="#education" className="hover:text-white transition-colors">Education</a>
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>

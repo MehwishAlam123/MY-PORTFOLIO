@@ -12,13 +12,13 @@ export default function Experience() {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-xs font-semibold text-secondary uppercase tracking-wider mb-3">
             <Briefcase className="w-3.5 h-3.5 text-secondary" />
-            <span>Work & Leadership</span>
+            <span>Practical Exposure</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white">
             Practical <span className="text-gradient">Experience</span>
           </h2>
           <p className="text-text-muted mt-3 text-base">
-            Internships, technical committee leadership, and competitive hackathons.
+            Internships and hands-on engineering & AI web development experience.
           </p>
         </div>
 

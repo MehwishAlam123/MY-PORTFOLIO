@@ -75,29 +75,16 @@ export const experiences = [
       "Polished UI layouts in Figma to strengthen visual consistency and typographic hierarchy."
     ],
     skills: ["Web Development", "HTML5/CSS3", "JavaScript", "Figma", "AI Pair Programming"]
-  },
-  {
-    id: "iete",
-    type: "Leadership",
-    role: "Technical Co-Head",
-    company: "IETE Student Chapter — RAIT",
-    period: "2025 - Present",
-    current: true,
-    badge: "Student Leadership",
-    highlights: [
-      "Co-led a dedicated technical committee of student volunteers, spearheading hands-on technical events for the engineering community.",
-      "Organized and conducted a hands-on Ethical Hacking workshop for student peers exploring cybersecurity fundamentals and practical tooling.",
-      "Guided students through environment setups using VirtualBox virtualization and core penetration testing tools on Kali Linux."
-    ],
-    skills: ["Technical Leadership", "Workshop Facilitation", "Linux / Kali", "VirtualBox", "Mentoring"]
-  },
+  }
+];
+
+export const hackathons = [
   {
     id: "hackathons",
     type: "Competitions",
     role: "Hackathon Participant & Competitor",
     company: "PayPal AI Hackathon & RSNA Kaggle",
     period: "2026",
-    current: false,
     badge: "Applied AI",
     highlights: [
       "PayPal AI Hackathon 2026: Built ChargeGuard AI, an AI-powered dispute and subscription management copilot for merchants.",

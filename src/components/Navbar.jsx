@@ -18,6 +18,7 @@ export default function Navbar({ onOpenAI }) {
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
     { name: 'Experience', href: '#experience' },
+    { name: 'Hackathons', href: '#hackathons' },
     { name: 'Skills', href: '#skills' },
     { name: 'Education', href: '#education' },
     { name: 'Contact', href: '#contact' },
@@ -50,7 +51,7 @@ export default function Navbar({ onOpenAI }) {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -63,7 +64,7 @@ export default function Navbar({ onOpenAI }) {
         </nav>
 
         {/* Action Buttons */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <button
             onClick={onOpenAI}
             className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-white/10 text-xs font-medium text-highlight hover:border-highlight/50 transition-all hover:scale-105"
@@ -85,7 +86,7 @@ export default function Navbar({ onOpenAI }) {
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <button
             onClick={onOpenAI}
             className="p-2 rounded-lg bg-surface border border-white/10 text-highlight"
@@ -106,7 +107,7 @@ export default function Navbar({ onOpenAI }) {
 
       {/* Mobile Dropdown */}
       {isOpen && (
-        <div className="md:hidden bg-[#14142E]/95 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-6 space-y-3">
+        <div className="lg:hidden bg-[#14142E]/95 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-6 space-y-3">
           {navLinks.map((link) => (
             <a
               key={link.name}
