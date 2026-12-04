@@ -47,7 +47,7 @@ export const personalInfo = {
     },
     linkedin: {
       name: "LinkedIn",
-      url: "https://www.linkedin.com/in/mehwish-alam",
+      url: "https://www.linkedin.com/in/mehwish-alam-36a61830b/",
       username: "Mehwish Alam"
     },
     leetcode: {
@@ -285,8 +285,8 @@ export const aiAssistantKB = {
       reply: "🧠 **DSA & LeetCode:** Mehwish has solved **30+ Data Structures & Algorithms problems** on LeetCode using Python and C, covering binary trees, sliding window, two-pointer techniques, linked lists, and stacks."
     },
     {
-      keywords: ["hire", "intern", "contact", "email", "phone", "availability", "opportunity"],
-      reply: "🤝 **Availability & Contact:** Mehwish is actively seeking **Software Development (SDE) and Machine Learning (ML) Internships**!\n• **Email:** [mehwishalam987@gmail.com](mailto:mehwishalam987@gmail.com)\n• **Phone:** +91 9296565349\n• **Location:** Navi Mumbai, Maharashtra\n• **GitHub:** [github.com/MehwishAlam123](https://github.com/MehwishAlam123)\n• **Resume:** Downloadable directly from the Hero section or navbar!"
+      keywords: ["hire", "intern", "contact", "email", "phone", "availability", "opportunity", "linkedin"],
+      reply: "🤝 **Availability & Contact:** Mehwish is actively seeking **Software Development (SDE) and Machine Learning (ML) Internships**!\n• **Email:** [mehwishalam987@gmail.com](mailto:mehwishalam987@gmail.com)\n• **Phone:** +91 9296565349\n• **Location:** Navi Mumbai, Maharashtra\n• **LinkedIn:** [linkedin.com/in/mehwish-alam-36a61830b](https://www.linkedin.com/in/mehwish-alam-36a61830b/)\n• **GitHub:** [github.com/MehwishAlam123](https://github.com/MehwishAlam123)\n• **Resume:** Downloadable directly from the Hero section or navbar!"
     }
   ]
 };
