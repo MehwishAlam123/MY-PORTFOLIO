@@ -15,7 +15,7 @@ export default function Experience() {
           title="EXPERIENCE"
           theme="light"
           eyebrow="02 &bull; Practical Exposure"
-          subtitle="Internships and hands-on AI & web software engineering experience."
+          subtitle="Internships in data analytics, AI web development, and hands-on industry exposure."
         />
 
         {/* Editorial Timeline */}
@@ -49,9 +49,15 @@ export default function Experience() {
                       <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-brand text-white shadow-sm">
                         {exp.badge}
                       </span>
+                      {exp.current && (
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/30">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          Current
+                        </span>
+                      )}
                     </div>
                     <div className="text-sm font-semibold text-amber-800 mt-1">
-                      {exp.company}
+                      {exp.company}{exp.location ? ` • ${exp.location}` : ''}
                     </div>
                   </div>
 

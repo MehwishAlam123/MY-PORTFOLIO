@@ -1,10 +1,10 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { FileText, Send, Volume2, Sparkles, Github, Linkedin, Code, ArrowDown } from 'lucide-react';
+import { FileText, Send, Github, Linkedin, Code, ArrowDown } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import GlitterField from './GlitterField';
 
-export default function Hero({ onMeetAI }) {
+export default function Hero() {
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -149,7 +149,7 @@ export default function Hero({ onMeetAI }) {
                       B.Tech CSE (AI/ML)
                     </span>
                     <span className="text-[11px] font-mono font-bold text-primary-light">
-                      8.66 CGPA
+                      8.54 CGPA
                     </span>
                   </div>
                 </div>
@@ -193,16 +193,6 @@ export default function Hero({ onMeetAI }) {
                 <Send className="w-3.5 h-3.5 text-primary-light" />
                 <span>Contact Me</span>
               </a>
-
-              <button
-                onClick={onMeetAI}
-                className="px-5 py-3 rounded-full font-mono font-semibold text-xs uppercase tracking-wider bg-gradient-brand-subtle hover:bg-white/10 text-white border border-secondary/45 hover:border-secondary-light transition-all flex items-center gap-2 group shadow-glow-secondary"
-                title="Opens the AI assistant and speaks her introduction"
-              >
-                <Volume2 className="w-4 h-4 text-primary-light group-hover:scale-110 transition-transform animate-pulse" />
-                <span>Meet my AI Assistant</span>
-                <Sparkles className="w-3.5 h-3.5 text-secondary-light" />
-              </button>
             </div>
           </div>
 

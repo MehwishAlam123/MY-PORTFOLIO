@@ -37,7 +37,7 @@ export const personalInfo = {
     { label: "LeetCode Solved", value: "30+", sub: "Python & C DSA" },
     { label: "Core Projects", value: "3+", sub: "AI/ML & Full-Stack" },
     { label: "B.Tech Batch", value: "2029", sub: "RAIT DY Patil" },
-    { label: "Academic CGPA", value: "8.66", sub: "B.Tech CSE (AI/ML)" }
+    { label: "Academic CGPA", value: "8.54", sub: "B.Tech CSE (AI/ML)" }
   ],
   socials: {
     github: {
@@ -62,17 +62,33 @@ export const personalInfo = {
 
 export const experiences = [
   {
+    id: "bluestock",
+    type: "Internship",
+    role: "Data Analyst Intern",
+    company: "Bluestock Fintech",
+    location: "Remote",
+    period: "Dec 2026 - Present",
+    current: true,
+    badge: "Fintech Analytics",
+    highlights: [
+      "Selected for a two-month Data Analyst internship in a fintech environment.",
+      "Engaging in hands-on learning and collaborating with the fintech team to gain practical industry experience."
+    ],
+    skills: ["Data Analysis", "Fintech", "Python", "NumPy & Pandas", "Team Collaboration"]
+  },
+  {
     id: "inamigos",
     type: "Internship",
     role: "AI Web Development Intern",
     company: "InAmigos Foundation",
-    period: "Oct 2026",
+    location: "Remote",
+    period: "Oct 2026 - Oct 2026",
     current: false,
     badge: "NGO Web Platform",
     highlights: [
-      "Developed a responsive NGO website for InAmigos Foundation, improving mobile accessibility and browsing flow.",
-      "Designed and built a personal portfolio showcase using AI-assisted pair programming, 3D interactive models, and a knowledge-base chat assistant.",
-      "Polished UI layouts in Figma to strengthen visual consistency and typographic hierarchy."
+      "Developed a responsive NGO website for InAmigos Foundation, improving browsing experience.",
+      "Designed and built a personal portfolio website using Antigravity (AI-assisted development), featuring interactive 3D project showcases.",
+      "Polished UI layouts in Figma for stronger visual consistency."
     ],
     skills: ["Web Development", "HTML5/CSS3", "JavaScript", "Figma", "AI Pair Programming"]
   }
@@ -108,12 +124,12 @@ export const projects = [
     statusColor: "violet",
     github: "https://github.com/MehwishAlam123/rsna-knee-mri-ai",
     repoSlug: "MehwishAlam123/rsna-knee-mri-ai",
-    description: "Developing a multimodal deep learning pipeline in PyTorch to detect 12 knee abnormalities from MRI scans. Combines volumetric DICOM imaging (Pydicom, OpenCV) with radiology report text via weak-labeling strategies and multi-label classification.",
+    description: "Built an end-to-end PyTorch pipeline on knee MRI (DICOM) scans to predict 12 abnormalities such as ACL and meniscus tears, scoring 0.603 macro-AUC on the Kaggle leaderboard (up from a 0.543 baseline).",
     keyPoints: [
-      "12 knee pathology detection targets including ACL tears, meniscus abnormalities, and chondral defects.",
-      "Direct ingestion of 3D DICOM pixel arrays with spatial heatmaps and volumetric slice preprocessing.",
-      "Weak-supervision clinical NLP pipeline extracting training labels from unstructured radiology text reports.",
-      "Trained on Kaggle GPU notebooks with Albumentations data augmentation, evaluated on macro-averaged AUC-ROC."
+      "Built an end-to-end PyTorch pipeline on knee MRI (DICOM) scans to predict 12 abnormalities such as ACL and meniscus tears, scoring 0.603 macro-AUC on Kaggle (up from 0.543 baseline).",
+      "Improved results with 3-slice input, image augmentation, 5-fold cross-validation, and an ensemble of 5 ResNet18 models after single-split scores varied from 0.53 to 0.59.",
+      "Worked around severe label scarcity (58 of 4,407 studies labeled) and fixed slice-ordering errors by sorting on DICOM InstanceNumber metadata.",
+      "Adapted the solution to the competition's no-internet rule and reproducibility requirements by training from scratch and rebuilding the notebook end to end."
     ],
     techStack: ["Python", "PyTorch", "torchvision", "Pydicom", "OpenCV", "Scikit-Learn", "Albumentations"],
     hasDemo: false
@@ -130,11 +146,11 @@ export const projects = [
     statusColor: "coral",
     github: "https://github.com/MehwishAlam123/TICTACTOE-AI-PREDICTION-MODEL",
     repoSlug: "MehwishAlam123/TICTACTOE-AI-PREDICTION-MODEL",
-    description: "Engineered an intelligent hybrid game AI synthesizing classical Minimax decision trees with a Scikit-Learn Random Forest Classifier to evaluate board advantages and predict moves in real time. Backed by a comprehensive Product Requirement Document (PRD).",
+    description: "Built a 2-player Tic-Tac-Toe game with an AI that predicts each player's next move and grades every move played, using a hybrid of a 200-tree Random Forest Classifier and Minimax.",
     keyPoints: [
-      "Synthesizes Minimax state-space depth trees (up to depth 9) with Random Forest probability weighting.",
-      "Real-time board scoring and move advantage telemetry evaluated in milliseconds.",
-      "Complete Product Requirement Document (PRD) detailing scope, heuristic metrics, and evaluation matrix.",
+      "Generated 18,000 labeled training samples by running 2,000 Minimax self-play games.",
+      "Trained a 200-tree Random Forest Classifier (80/20 split, 100% test accuracy) and saved it with pickle for local deployment.",
+      "Replaced recursive Minimax search with instant Random Forest prediction, falling back to Minimax when model confidence drops below 40%.",
       "Interactive playable simulator embedded right in the portfolio."
     ],
     techStack: ["Python", "Scikit-Learn", "Random Forest", "Minimax Algorithm", "PRD Engineering"],
@@ -229,7 +245,7 @@ export const educations = [
     location: "Nerul, Navi Mumbai",
     period: "Sep 2025 - June 2029",
     current: true,
-    cgpa: "CGPA: 8.66",
+    cgpa: "CGPA: 8.54",
     details: "Second-year undergraduate specializing in Artificial Intelligence and Machine Learning. Active in technical chapters, hackathons, and applied deep learning research."
   },
   {
@@ -284,7 +300,7 @@ export const aiAssistantKB = {
     },
     {
       keywords: ["education", "college", "university", "rait", "dy patil", "cgpa", "degree", "btech"],
-      reply: "🎓 **Education:**\n• **B.Tech CSE (AI/ML):** Ramrao Adik Institute of Technology (RAIT), D.Y. Patil University, Navi Mumbai (2025–2029) — **CGPA: 8.66** (Second Year)\n• **Higher Secondary (12th):** Oxford Public School (2022–2024)\n• **Secondary (10th):** Sacred Heart School (2022)"
+      reply: "🎓 **Education:**\n• **B.Tech CSE (AI/ML):** Ramrao Adik Institute of Technology (RAIT), D.Y. Patil University, Navi Mumbai (2025–2029) — **CGPA: 8.54** (Second Year)\n• **Higher Secondary (12th):** Oxford Public School (2022–2024)\n• **Secondary (10th):** Sacred Heart School (2022)"
     },
     {
       keywords: ["leetcode", "dsa", "data structures", "algorithms"],

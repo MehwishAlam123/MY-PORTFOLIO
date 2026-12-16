@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, FileText, Sparkles } from 'lucide-react';
+import { Menu, X, FileText } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Navbar({ onOpenAI }) {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -54,17 +54,8 @@ export default function Navbar({ onOpenAI }) {
           ))}
         </nav>
 
-        {/* Right Shiny Pill Buttons */}
+        {/* Right Shiny Pill Button */}
         <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-          <button
-            onClick={onOpenAI}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-primary/30 text-[11px] font-mono uppercase tracking-wider text-primary-light transition-all"
-            title="Open AI Assistant"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-secondary-light animate-pulse" />
-            <span>AI Copilot</span>
-          </button>
-
           <a
             href={personalInfo.resumePdf}
             target="_blank"
@@ -78,13 +69,6 @@ export default function Navbar({ onOpenAI }) {
 
         {/* Mobile Controls */}
         <div className="flex lg:hidden items-center gap-2">
-          <button
-            onClick={onOpenAI}
-            className="p-2 rounded-full bg-white/5 border border-primary/30 text-primary-light"
-            aria-label="Open AI Assistant"
-          >
-            <Sparkles className="w-4 h-4" />
-          </button>
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="p-2 rounded-full bg-white/5 border border-white/15 text-white hover:border-primary/50 transition-colors"
