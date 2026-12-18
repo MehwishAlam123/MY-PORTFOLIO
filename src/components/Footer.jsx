@@ -32,6 +32,7 @@ export default function Footer() {
             <a href="#hackathons" className="hover:text-white transition-colors">Hackathons</a>
             <a href="#skills" className="hover:text-white transition-colors">Skills</a>
             <a href="#education" className="hover:text-white transition-colors">Education</a>
+            <a href="#resume" className="hover:text-white transition-colors">Resume</a>
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>
           </div>
 

@@ -21,6 +21,7 @@ export default function Navbar() {
     { name: 'Hackathons', href: '#hackathons' },
     { name: 'Skills', href: '#skills' },
     { name: 'Education', href: '#education' },
+    { name: 'Resume', href: '#resume' },
     { name: 'Contact', href: '#contact' },
   ];
 

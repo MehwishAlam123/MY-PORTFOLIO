@@ -77,14 +77,14 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 relative glitter-light text-[#09070e] overflow-hidden">
-      <GlitterField theme="light" />
+    <section id="contact" className="py-24 md:py-32 relative glitter-dark text-white overflow-hidden">
+      <GlitterField theme="dark" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <GhostHeading
           title="LET'S WORK TOGETHER"
-          theme="light"
-          eyebrow="06 &bull; Get In Touch"
+          theme="dark"
+          eyebrow="07 &bull; Get In Touch"
           subtitle="Actively seeking Software Development (SDE) and Machine Learning (ML) internship opportunities. Reach out anytime."
           size="2xl"
         />
@@ -100,18 +100,18 @@ export default function Contact() {
             className="lg:col-span-5 space-y-4"
           >
             {/* Email Card */}
-            <div className="light-panel p-5 rounded-card flex items-center justify-between gap-4">
+            <div className="glass-panel p-5 rounded-card flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[#09070e] text-primary-light flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 text-primary-light flex items-center justify-center shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[11px] font-mono text-text-darkMuted uppercase tracking-wider block">
+                  <span className="text-[11px] font-mono text-text-muted uppercase tracking-wider block">
                     Email
                   </span>
                   <a
                     href={`mailto:${personalInfo.email}`}
-                    className="text-sm font-semibold text-[#09070e] hover:text-pink-700 transition-colors truncate block"
+                    className="text-sm font-semibold text-white hover:text-primary-light transition-colors truncate block"
                   >
                     {personalInfo.email}
                   </a>
@@ -119,27 +119,27 @@ export default function Contact() {
               </div>
               <button
                 onClick={handleCopyEmail}
-                className="p-2 rounded-lg bg-white hover:bg-[#09070e] hover:text-primary-light text-[#09070e] border border-amber-700/20 transition-colors shrink-0"
+                className="p-2 rounded-lg bg-white/5 hover:bg-white/15 text-text-muted hover:text-primary-light border border-white/10 transition-colors shrink-0"
                 title="Copy email to clipboard"
                 aria-label="Copy email"
               >
-                {copiedEmail ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
 
             {/* Phone Card */}
-            <div className="light-panel p-5 rounded-card flex items-center justify-between gap-4">
+            <div className="glass-panel p-5 rounded-card flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#09070e] text-secondary-light flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/30 text-secondary-light flex items-center justify-center shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono text-text-darkMuted uppercase tracking-wider block">
+                  <span className="text-[11px] font-mono text-text-muted uppercase tracking-wider block">
                     Phone / WhatsApp
                   </span>
                   <a
                     href={`tel:${personalInfo.cleanPhone}`}
-                    className="text-sm font-semibold text-[#09070e] hover:text-pink-700 transition-colors"
+                    className="text-sm font-semibold text-white hover:text-secondary-light transition-colors"
                   >
                     {personalInfo.phone}
                   </a>
@@ -147,24 +147,24 @@ export default function Contact() {
               </div>
               <button
                 onClick={handleCopyPhone}
-                className="p-2 rounded-lg bg-white hover:bg-[#09070e] hover:text-primary-light text-[#09070e] border border-amber-700/20 transition-colors shrink-0"
+                className="p-2 rounded-lg bg-white/5 hover:bg-white/15 text-text-muted hover:text-secondary-light border border-white/10 transition-colors shrink-0"
                 title="Copy phone to clipboard"
                 aria-label="Copy phone"
               >
-                {copiedPhone ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                {copiedPhone ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
 
             {/* Location Card */}
-            <div className="light-panel p-5 rounded-card flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#09070e] text-highlight flex items-center justify-center shrink-0">
+            <div className="glass-panel p-5 rounded-card flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-highlight/20 border border-highlight/30 text-highlight flex items-center justify-center shrink-0">
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-[11px] font-mono text-text-darkMuted uppercase tracking-wider block">
+                <span className="text-[11px] font-mono text-text-muted uppercase tracking-wider block">
                   Current Location
                 </span>
-                <span className="text-sm font-semibold text-[#09070e]">
+                <span className="text-sm font-semibold text-white">
                   {personalInfo.location}
                 </span>
               </div>
@@ -188,10 +188,10 @@ export default function Contact() {
                 href={personalInfo.socials.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="light-panel p-3.5 rounded-xl text-center group transition-all"
+                className="glass-panel p-3.5 rounded-xl text-center group transition-all"
               >
-                <Github className="w-5 h-5 text-[#09070e] mx-auto group-hover:text-amber-700 transition-colors" />
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-darkMuted group-hover:text-[#09070e] mt-1.5 block">
+                <Github className="w-5 h-5 text-white mx-auto group-hover:text-primary-light transition-colors" />
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-muted group-hover:text-white mt-1.5 block">
                   GitHub
                 </span>
               </a>
@@ -200,10 +200,10 @@ export default function Contact() {
                 href={personalInfo.socials.linkedin.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="light-panel p-3.5 rounded-xl text-center group transition-all"
+                className="glass-panel p-3.5 rounded-xl text-center group transition-all"
               >
-                <Linkedin className="w-5 h-5 text-[#09070e] mx-auto group-hover:text-pink-600 transition-colors" />
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-darkMuted group-hover:text-[#09070e] mt-1.5 block">
+                <Linkedin className="w-5 h-5 text-white mx-auto group-hover:text-secondary-light transition-colors" />
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-muted group-hover:text-white mt-1.5 block">
                   LinkedIn
                 </span>
               </a>
@@ -212,10 +212,10 @@ export default function Contact() {
                 href={personalInfo.socials.leetcode.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="light-panel p-3.5 rounded-xl text-center group transition-all"
+                className="glass-panel p-3.5 rounded-xl text-center group transition-all"
               >
-                <Code className="w-5 h-5 text-[#09070e] mx-auto group-hover:text-violet-700 transition-colors" />
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-darkMuted group-hover:text-[#09070e] mt-1.5 block">
+                <Code className="w-5 h-5 text-white mx-auto group-hover:text-highlight transition-colors" />
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-muted group-hover:text-white mt-1.5 block">
                   LeetCode
                 </span>
               </a>
@@ -228,19 +228,19 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-7 light-panel p-6 sm:p-9 rounded-card"
+            className="lg:col-span-7 glass-panel p-6 sm:p-9 rounded-card"
           >
-            <h3 className="font-condensed uppercase text-2xl font-bold text-[#09070e] mb-1">
+            <h3 className="font-condensed uppercase text-2xl font-bold text-white mb-1">
               Send a Direct Message
             </h3>
-            <p className="text-xs sm:text-sm text-text-darkMuted mb-6">
+            <p className="text-xs sm:text-sm text-text-muted mb-6">
               Drop a note regarding internship roles, collaborations, or technical questions.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="name" className="block text-xs font-mono uppercase tracking-wider text-text-darkMuted mb-1.5">
+                  <label htmlFor="name" className="block text-xs font-mono uppercase tracking-wider text-text-muted mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -250,12 +250,12 @@ export default function Contact() {
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                     placeholder="e.g. Sarah Jenkins"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-800/20 text-[#09070e] placeholder-text-subtle text-sm focus:outline-none focus:border-pink-600 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white placeholder-text-subtle text-sm focus:outline-none focus:border-primary transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-text-darkMuted mb-1.5">
+                  <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-text-muted mb-1.5">
                     Your Email *
                   </label>
                   <input
@@ -265,20 +265,20 @@ export default function Contact() {
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                     placeholder="e.g. sarah@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-800/20 text-[#09070e] placeholder-text-subtle text-sm focus:outline-none focus:border-pink-600 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white placeholder-text-subtle text-sm focus:outline-none focus:border-primary transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-xs font-mono uppercase tracking-wider text-text-darkMuted mb-1.5">
+                <label htmlFor="subject" className="block text-xs font-mono uppercase tracking-wider text-text-muted mb-1.5">
                   Opportunity Type
                 </label>
                 <select
                   id="subject"
                   value={formState.subject}
                   onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-800/20 text-[#09070e] text-sm focus:outline-none focus:border-pink-600 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#14101d] border border-white/15 text-white text-sm focus:outline-none focus:border-primary transition-colors"
                 >
                   <option value="Internship Opportunity">SDE / Machine Learning Internship</option>
                   <option value="Research & Projects">Research &amp; Project Collaboration</option>
@@ -288,7 +288,7 @@ export default function Contact() {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-xs font-mono uppercase tracking-wider text-text-darkMuted mb-1.5">
+                <label htmlFor="message" className="block text-xs font-mono uppercase tracking-wider text-text-muted mb-1.5">
                   Message *
                 </label>
                 <textarea
@@ -298,7 +298,7 @@ export default function Contact() {
                   value={formState.message}
                   onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                   placeholder="Share details about your team, internship role, or project..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-800/20 text-[#09070e] placeholder-text-subtle text-sm focus:outline-none focus:border-pink-600 transition-colors resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white placeholder-text-subtle text-sm focus:outline-none focus:border-primary transition-colors resize-none"
                 />
               </div>
 
