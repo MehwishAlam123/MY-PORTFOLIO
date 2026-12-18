@@ -35,7 +35,7 @@ export const personalInfo = {
   ],
   stats: [
     { label: "LeetCode Solved", value: "30+", sub: "Python & C DSA" },
-    { label: "Core Projects", value: "3+", sub: "AI/ML & Full-Stack" },
+    { label: "Core Projects", value: "4+", sub: "AI/ML & Full-Stack" },
     { label: "B.Tech Batch", value: "2029", sub: "RAIT DY Patil" },
     { label: "Academic CGPA", value: "8.54", sub: "B.Tech CSE (AI/ML)" }
   ],
@@ -102,12 +102,14 @@ export const hackathons = [
     company: "PayPal AI Hackathon & RSNA Kaggle",
     period: "2026",
     badge: "Applied AI",
+    github: "https://github.com/PratikSinha123/PAYPAL_HACKTHON",
+    githubLabel: "ChargeGuard AI Repo",
     highlights: [
-      "PayPal AI Hackathon 2026: Built ChargeGuard AI, an AI-powered dispute and subscription management copilot for merchants.",
+      "PayPal AI Hackathon 2026: Built ChargeGuard AI, an autonomous pre-dispute deflection & human-in-the-loop case engine for PayPal subscription merchants.",
       "RSNA Knee MRI Abnormality Detection on Kaggle: Evaluated multimodal models on macro-averaged AUC-ROC competition metric using GPU notebooks.",
       "Solved 30+ Data Structures & Algorithms problems on LeetCode in Python and C (binary trees, sliding window, two-pointer techniques, linked lists, stacks)."
     ],
-    skills: ["PyTorch", "RSNA Kaggle", "Albumentations", "DSA", "LeetCode"]
+    skills: ["PyTorch", "RSNA Kaggle", "Fastify", "SQLite", "Gemini AI", "DSA", "LeetCode"]
   }
 ];
 
@@ -176,6 +178,28 @@ export const projects = [
       "Interactive drink cards with price displays and customer testimonial slider component."
     ],
     techStack: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "UI/UX Architecture"],
+    hasDemo: false
+  },
+  {
+    id: "chargeguard-ai",
+    number: "04",
+    shortTag: "FINTECH",
+    title: "ChargeGuard AI",
+    subtitle: "Fintech AI • PayPal AI Hackathon 2026",
+    tagline: "Autonomous pre-dispute deflection & human-in-the-loop case engine for PayPal subscriptions",
+    image: "/assets/images/chargeguard_project.jpg",
+    status: "Completed",
+    statusColor: "emerald",
+    github: "https://github.com/PratikSinha123/PAYPAL_HACKTHON",
+    repoSlug: "PratikSinha123/PAYPAL_HACKTHON",
+    description: "Built an autonomous pre-dispute deflection and dispute case engine for PayPal subscription merchants. Intercepts duplicate-charge complaints via a tokenized customer portal and runs deterministic SQL rules plus 3 schema-constrained AI jobs (Triage, Evidence, Drafting) behind a strict human approval gate before executing any PayPal refund or dispute write.",
+    keyPoints: [
+      "Built a two-sided system: an HMAC-signed passwordless Customer Resolution Portal (/portal/:token) and an Owner Command Dashboard (/) with live financial recovery KPIs and PayPal deadline countdowns.",
+      "Enforced deterministic SQL rules first (48-hour duplicate charge detection, dunning tracking, and seller due-date sorting) over a 7-table SQLite WAL database before invoking AI.",
+      "Implemented 3 Zod-schema-constrained AI jobs (Triage, Evidence Gathering, and Response Drafting) using Gemini / OpenAI-compatible APIs with a transparent deterministic fallback.",
+      "Enforced a Human-in-the-Loop Approval Gate ('AI never touches money directly') so PayPal refunds, buyer messages, and dispute evidence only execute after explicit owner approval and webhook signature verification."
+    ],
+    techStack: ["TypeScript", "Node.js", "Fastify", "SQLite", "Zod", "Gemini AI", "PayPal API", "Tailwind CSS"],
     hasDemo: false
   }
 ];

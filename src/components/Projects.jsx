@@ -7,6 +7,32 @@ import GlitterField from './GlitterField';
 import ProjectModal from './ProjectModal';
 import TicTacToeModal from './TicTacToeModal';
 
+const TAG_STYLES = {
+  ML: {
+    pill: 'bg-primary/20 text-primary-light border-primary/45',
+    shadow: 'hover:shadow-[0_24px_60px_rgba(245,158,11,0.3)]',
+  },
+  AI: {
+    pill: 'bg-secondary/20 text-secondary-light border-secondary/45',
+    shadow: 'hover:shadow-[0_24px_60px_rgba(236,72,153,0.3)]',
+  },
+  WEB: {
+    pill: 'bg-highlight/20 text-highlight-light border-highlight/45',
+    shadow: 'hover:shadow-[0_24px_60px_rgba(196,181,253,0.3)]',
+  },
+  FINTECH: {
+    pill: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/45',
+    shadow: 'hover:shadow-[0_24px_60px_rgba(16,185,129,0.3)]',
+  },
+};
+
+const STATUS_DOTS = {
+  violet: 'bg-primary-light',
+  coral: 'bg-secondary-light',
+  cyan: 'bg-cyan-400',
+  emerald: 'bg-emerald-400',
+};
+
 function ProjectRow({ project, index, onSelectProject, onOpenDemo }) {
   const rowRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -17,19 +43,10 @@ function ProjectRow({ project, index, onSelectProject, onOpenDemo }) {
   // Parallax vertical float for the tilted preview card
   const cardY = useTransform(scrollYProgress, [0, 1], [35, -35]);
 
-  const tagAccent =
-    project.shortTag === 'ML'
-      ? 'bg-primary/20 text-primary-light border-primary/45'
-      : project.shortTag === 'AI'
-      ? 'bg-secondary/20 text-secondary-light border-secondary/45'
-      : 'bg-highlight/20 text-highlight-light border-highlight/45';
-
-  const shadowAccent =
-    project.shortTag === 'ML'
-      ? 'hover:shadow-[0_24px_60px_rgba(245,158,11,0.3)]'
-      : project.shortTag === 'AI'
-      ? 'hover:shadow-[0_24px_60px_rgba(236,72,153,0.3)]'
-      : 'hover:shadow-[0_24px_60px_rgba(196,181,253,0.3)]';
+  const tagStyle = TAG_STYLES[project.shortTag] || TAG_STYLES.WEB;
+  const tagAccent = tagStyle.pill;
+  const shadowAccent = tagStyle.shadow;
+  const statusDot = STATUS_DOTS[project.statusColor] || 'bg-emerald-400';
 
   const defaultTilt = index % 2 === 0 ? 'lg:rotate-2' : 'lg:-rotate-2';
 
@@ -55,7 +72,8 @@ function ProjectRow({ project, index, onSelectProject, onOpenDemo }) {
           >
             {project.shortTag || 'PROJECT'}
           </span>
-          <span className="text-[11px] font-mono text-text-subtle">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-text-subtle">
+            <span className={`w-1.5 h-1.5 rounded-full ${statusDot}`} />
             {project.status}
           </span>
         </div>

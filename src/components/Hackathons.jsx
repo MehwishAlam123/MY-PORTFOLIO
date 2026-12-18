@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Calendar, ChevronRight, Cpu } from 'lucide-react';
+import { Trophy, Calendar, ChevronRight, Cpu, Github, ArrowUpRight } from 'lucide-react';
 import { hackathons } from '../data/portfolioData';
 import GhostHeading from './GhostHeading';
 import GlitterField from './GlitterField';
@@ -67,15 +67,30 @@ export default function Hackathons() {
                 ))}
               </ul>
 
-              <div className="flex flex-wrap gap-2 pt-6 mt-6 border-t border-white/10">
-                {item.skills.map((skill, sIdx) => (
-                  <span
-                    key={sIdx}
-                    className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 text-white border border-white/10"
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-6 mt-6 border-t border-white/10">
+                <div className="flex flex-wrap gap-2">
+                  {item.skills.map((skill, sIdx) => (
+                    <span
+                      key={sIdx}
+                      className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 text-white border border-white/10"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                {item.github && (
+                  <a
+                    href={item.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-primary/35 hover:border-primary-light text-xs font-mono font-bold uppercase tracking-wider text-primary-light transition-all group"
                   >
-                    {skill}
-                  </span>
-                ))}
+                    <Github className="w-3.5 h-3.5" />
+                    <span>{item.githubLabel || 'View GitHub'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
+                )}
               </div>
             </motion.div>
           ))}
