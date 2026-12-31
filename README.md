@@ -1,33 +1,61 @@
 # Mehwish Alam | Portfolio
 
-Welcome to my portfolio repository — a space where technology meets creativity and ideas turn into projects.
+My personal portfolio website. I am a B.Tech CSE (AI/ML) student at Ramrao Adik Institute of Technology, D.Y. Patil University, Navi Mumbai.
 
-## About
+**Live website:** [mehwish-portfolio-eight.vercel.app](https://mehwish-portfolio-eight.vercel.app/)
 
-This portfolio highlights my technical interests, projects, and continuous growth in software development. It reflects my approach to learning through hands-on experience, exploring new technologies, and building solutions that combine functionality with thoughtful design.
+## What's on the site
 
-## Live Website
+- About me, experience and hackathons
+- Projects with detail pop-ups and a playable Tic-Tac-Toe demo
+- Skills, education, resume and contact sections
+- Smooth scrolling and animations
 
-Explore my portfolio: **[mehwish-portfolio-eight.vercel.app](https://mehwish-portfolio-eight.vercel.app/)**
+## Featured projects
 
-## Objectives
+| Project | What it does | Code |
+|---|---|---|
+| Knee MRI Abnormality Detection (in progress) | Predicts 12 knee abnormalities from MRI scans using PyTorch | [Repository](https://github.com/MehwishAlam123/rsna-knee-mri-ai) |
+| Tic-Tac-Toe Prediction Model | Uses Minimax and Random Forest to predict and grade moves | [Repository](https://github.com/MehwishAlam123/TICTACTOE-AI-PREDICTION-MODEL) |
+| Coffee Shop Website | Responsive 4-page website | [Repository](https://github.com/MehwishAlam123/COFFEE-WEBSITE) |
+| ChargeGuard AI | Helps PayPal subscription merchants handle complaints before they become disputes | [Repository](https://github.com/PratikSinha123/PAYPAL_HACKTHON) |
+| Bluestock MF Analytics Platform | Mutual fund data pipeline, SQL database and Power BI dashboard | [Repository](https://github.com/MehwishAlam123/Bluestock_mf_capstone) |
 
-- Showcase my projects and technical capabilities.
-- Apply programming concepts to practical challenges.
-- Explore emerging technologies and development tools.
-- Continuously improve my problem-solving and development skills.
+## Built with
 
-## Tech & Tools
+React, Vite, Tailwind CSS, Framer Motion, Lenis, Lucide icons and Canvas Confetti. Deployed on Vercel.
 
-- **Languages & Technologies:** Based on the project implementation
-- **Version Control:** Git and GitHub
-- **Deployment:** Vercel
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org/) installed.
+
+```bash
+git clone https://github.com/MehwishAlam123/MY-PORTFOLIO.git
+cd MY-PORTFOLIO
+npm install
+npm run dev
+```
+
+The site opens at `http://localhost:3000`.
+
+To create the production version:
+
+```bash
+npm run build
+```
+
+## Folder guide
+
+| Path | Contents |
+|---|---|
+| `src/components/` | The sections of the website |
+| `src/data/portfolioData.js` | My details, projects, skills and education (edit this to update the site) |
+| `public/assets/` | Images and resume |
+| `api/chat.js` | Server function for a portfolio assistant |
 
 ## Connect
 
-- **GitHub:** [MehwishAlam123](https://github.com/MehwishAlam123)
-- **Portfolio:** [Visit Website](https://mehwish-portfolio-eight.vercel.app/)
-
----
-
-*Learning continuously. Building thoughtfully. Growing through every project.*
+- [GitHub](https://github.com/MehwishAlam123)
+- [LinkedIn](https://www.linkedin.com/in/mehwish-alam-36a61830b/)
+- [LeetCode](https://leetcode.com/u/MehwishAlam/)
+- Email: mehwishalam987@gmail.com
