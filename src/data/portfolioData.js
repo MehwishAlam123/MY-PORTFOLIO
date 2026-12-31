@@ -35,7 +35,7 @@ export const personalInfo = {
   ],
   stats: [
     { label: "LeetCode Solved", value: "30+", sub: "Python & C DSA" },
-    { label: "Core Projects", value: "4+", sub: "AI/ML & Full-Stack" },
+    { label: "Core Projects", value: "5+", sub: "AI/ML & Full-Stack" },
     { label: "B.Tech Batch", value: "2029", sub: "RAIT DY Patil" },
     { label: "Academic CGPA", value: "8.54", sub: "B.Tech CSE (AI/ML)" }
   ],
@@ -200,6 +200,28 @@ export const projects = [
       "Enforced a Human-in-the-Loop Approval Gate ('AI never touches money directly') so PayPal refunds, buyer messages, and dispute evidence only execute after explicit owner approval and webhook signature verification."
     ],
     techStack: ["TypeScript", "Node.js", "Fastify", "SQLite", "Zod", "Gemini AI", "PayPal API", "Tailwind CSS"],
+    hasDemo: false
+  },
+  {
+    id: "bluestock-mf-capstone",
+    number: "05",
+    shortTag: "DATA",
+    title: "Bluestock MF Analytics Platform",
+    subtitle: "Data Analytics • Bluestock Fintech Capstone",
+    tagline: "End-to-end mutual fund ETL pipeline, SQLite warehouse, risk analytics & 4-page Power BI dashboard",
+    image: "/assets/images/bluestock_mf_project.jpg",
+    status: "Completed",
+    statusColor: "cyan",
+    github: "https://github.com/MehwishAlam123/Bluestock_mf_capstone",
+    repoSlug: "MehwishAlam123/Bluestock_mf_capstone",
+    description: "Capstone project for Bluestock Fintech: an end-to-end analytics pipeline that loads public mutual fund data (AMFI India, mfapi.in, NSE/BSE), cleans and stores it in a 10-table SQLite database, computes fund performance and risk metrics, and visualizes insights in a 4-page Power BI dashboard.",
+    keyPoints: [
+      "Built an automated two-stage Python pipeline (etl_pipeline.py & compute_metrics.py) with live NAV fetching via mfapi.in, processing 10 CSV datasets and 6 live NAV files into a 10-table SQLite database with 10 analytical SQL queries.",
+      "Computed comprehensive fund performance & risk metrics — returns, Sharpe, Sortino, Alpha, Beta, maximum drawdown, VaR, CVaR, and a fund scorecard — plus a CLI risk-appetite fund recommender.",
+      "Delivered a 4-page interactive Power BI dashboard (Industry Overview, Fund Performance, Investor Analytics, SIP & Market Trends) with a drill-through Fund Detail page and 5 analytical Jupyter notebooks.",
+      "Uncovered headline industry trends: monthly SIP inflow grew 2.69x (Rs. 11,517 Cr to Rs. 31,002 Cr, Jan 2022–Dec 2025), folios doubled (13.26 Cr to 26.12 Cr), and T30 cities accounted for 66.7% of SIP inflows."
+    ],
+    techStack: ["Python", "SQL", "SQLite", "Pandas", "Power BI", "Jupyter Notebook", "ETL Pipeline", "mfapi.in"],
     hasDemo: false
   }
 ];

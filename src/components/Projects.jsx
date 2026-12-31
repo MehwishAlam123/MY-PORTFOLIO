@@ -24,6 +24,10 @@ const TAG_STYLES = {
     pill: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/45',
     shadow: 'hover:shadow-[0_24px_60px_rgba(16,185,129,0.3)]',
   },
+  DATA: {
+    pill: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/45',
+    shadow: 'hover:shadow-[0_24px_60px_rgba(34,211,238,0.3)]',
+  },
 };
 
 const STATUS_DOTS = {
